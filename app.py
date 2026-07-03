@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import joblib
 import numpy as np
@@ -308,6 +308,21 @@ def retrain():
             "error": "Error interno al reentrenar el modelo.",
             "detalle": str(e)
         }), 500
+
+
+@app.route("/visualizacion/")
+def visualizacion():
+    return send_from_directory(
+        os.path.join(BASE_DIR, "visualizacion"),
+        "index.html"
+    )
+
+@app.route("/visualizacion/<path:filename>")
+def visualizacion_static(filename):
+    return send_from_directory(
+        os.path.join(BASE_DIR, "visualizacion"),
+        filename
+    )
 
 
 if __name__ == "__main__":
